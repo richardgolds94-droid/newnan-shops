@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Williams and Sons HVAC · Tune-Up Reminder System</title>
+<meta name="description" content="Tune-Up Reminder System for Williams and Sons HVAC. Built by RG Web Designs.">
+<style>
+:root{--bg:#0f1720;--card:#17212d;--line:#263445;--ink:#eef3f8;--mut:#9fb0c3;--acc:#f5b301;--ok:#22c55e;--warn:#f97316;--bad:#ef4444}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--acc)}.wrap{max-width:980px;margin:0 auto;padding:18px}
+header.top{background:linear-gradient(135deg,#1b2735,#0f1720);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:10px;background:var(--acc);color:#111;display:grid;place-items:center;font-weight:800;font-size:18px}
+h1{font-size:26px;margin:14px 0 6px}h2{font-size:20px;margin:0 0 10px}h3{margin:0 0 6px;font-size:16px}
+.sub{color:var(--mut);margin:0}.pill{display:inline-block;font-size:12px;padding:3px 8px;border-radius:99px;background:#26364a;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.grid{display:grid;gap:12px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:720px){.g3,.g2{grid-template-columns:1fr}h1{font-size:22px}}
+.stat{background:#111b26;border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{display:block;font-size:24px}.stat span{color:var(--mut);font-size:13px}
+.big{font-size:34px;font-weight:800;color:var(--acc)}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 4px}
+input,select,textarea{width:100%;padding:10px;border-radius:9px;border:1px solid var(--line);background:#0c131b;color:var(--ink);font:inherit}
+textarea{min-height:88px}
+button,.btn{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;font:600 15px/1 inherit;font-family:inherit;background:#26364a;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.p,button.p{background:var(--acc);color:#111}.btn.g{background:var(--ok);color:#06210f}.btn.sm,button.sm{padding:7px 10px;font-size:13px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.tabs button{background:transparent;border:1px solid var(--line)}.tabs button.on{background:var(--acc);color:#111;border-color:var(--acc)}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}.who b{font-size:16px}.who div{color:var(--mut);font-size:13px}
+.tag{font-size:12px;padding:3px 8px;border-radius:99px;font-weight:700}.t-due{background:#3b2a0a;color:#fbbf24}.t-over{background:#3b1010;color:#fca5a5}.t-lost{background:#2a1838;color:#d8b4fe}.t-sent{background:#0f2a3b;color:#7dd3fc}.t-back{background:#0d2e1a;color:#86efac}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.steps li{margin:6px 0}.note{font-size:13px;color:var(--mut)}
+.hide{display:none}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px}
+.hero-num{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:left}
+</style></head><body>
+<header class="top"><div class="wrap">
+<div class="brand"><div class="logo">WA</div><div><b>Williams and Sons HVAC</b><div class="sub">Kennesaw, GA · (770) 376-5090</div></div></div>
+<h1>Tune-Up Reminder System</h1><p class="sub">Most HVAC customers only call when something breaks. This shows who's due for their spring AC or fall furnace tune-up, texts them in one tap, and tracks who signs up for a maintenance plan.</p>
+</div></header>
+<main class="wrap">
+<div class="card"><div class="grid g3">
+<div class="stat"><b id="tDue">0</b><span>due for a tune-up</span></div>
+<div class="stat"><b id="tSent">0</b><span>texted</span></div>
+<div class="stat"><b id="tBook">0</b><span>booked</span></div></div>
+<label>Your tune-up price</label><input id="tp" type="number" value="99">
+<p class="note">Booked so far: <b id="tMoney" style="color:#f5b301">$0</b> · on a plan: <b id="tPlan">0</b></p></div>
+<div class="card"><h2>Season</h2><select id="sea"><option value="fall">Fall furnace / heat pump check</option><option value="spring">Spring AC tune-up</option></select>
+<label>Text that goes out</label><textarea id="msg"></textarea></div>
+<div class="card"><h2>Customers</h2><div id="list"></div></div>
+<div class="card"><h3>➕ Add a customer</h3><div class="grid g2"><div><label>Name</label><input id="nN"></div><div><label>Cell</label><input id="nP"></div></div><div class="grid g2"><div><label>System</label><input id="nS" placeholder="Trane heat pump"></div><div><label>Last service</label><input id="nD" type="date"></div></div><p><button class="p" id="add">Add</button></p></div>
+</main>
+<footer>Demo built for Williams and Sons HVAC by Ricky at RG Web Designs · text 678-673-7120 · sample data only, nothing here is sent anywhere</footer>
+<script>
+const SHOP="Williams and Sons HVAC", PHONE="7703765090";
+const $=s=>document.querySelector(s);
+const sms=(n,t)=>'sms:'+n+(/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(t);
+const fmt=n=>'$'+Math.round(n).toLocaleString();
+
+const MSG={fall:"Hey {first}, it's Williams and Sons HVAC. It's been about a year since we checked your {sys}. Want us to look it over before the cold really hits? Reply YES and I'll text you a time.",
+spring:"Hey {first}, Williams and Sons HVAC here. Summer's coming. Want us to do a tune-up on your {sys} before it gets hot so it doesn't quit on you in July? Reply YES and I'll get you on the schedule."};
+const K='tune_'+SHOP, D=d=>new Date(Date.now()-d*864e5).toISOString().slice(0,10);
+let C=JSON.parse(localStorage.getItem(K)||'null')||[["Robert King","Carrier AC + gas furnace",400],["Angela Moore","Trane heat pump",380],["Chris Hill","Goodman AC",520],["Pam Scott","Lennox furnace",365],["Derek Young","Rheem heat pump",450],["Nancy Ward","Carrier heat pump",700],["Paul Brooks","American Standard AC",395],["Tina Reed","Goodman furnace",610]].map(([n,s,d],i)=>({n,s,p:'770555030'+i,d:D(d),st:'',plan:false}));
+const save=()=>localStorage.setItem(K,JSON.stringify(C));
+const age=c=>Math.round((Date.now()-new Date(c.d))/864e5);
+function draw(){const sea=$('#sea').value;if($('#msg').dataset.s!=sea){$('#msg').value=MSG[sea];$('#msg').dataset.s=sea}
+ C.sort((a,b)=>age(b)-age(a));
+ $('#list').innerHTML=C.map((c,i)=>{const a=age(c),due=a>330;const t=$('#msg').value.replace('{first}',c.n.split(' ')[0]).replace('{sys}',c.s);
+ return `<div class="row"><div class="who"><b>${c.n}</b><div>${c.s} · last service ${Math.round(a/30)} months ago${c.plan?' · on plan':''}</div></div><div class="acts">${c.st=='b'?'<span class="tag t-back">Booked</span>':c.st=='s'?'<span class="tag t-sent">Texted</span>':due?'<span class="tag t-over">Due</span>':'<span class="tag t-due">OK</span>'}
+ <a class="btn sm p" href="${sms(c.p,t)}" onclick="C[${i}].st=C[${i}].st||'s';save();setTimeout(draw,300)">📲 Text</a><button class="sm g" onclick="C[${i}].st='b';C[${i}].d=new Date().toISOString().slice(0,10);save();draw()">✅ Booked</button><button class="sm" onclick="C[${i}].plan=!C[${i}].plan;save();draw()">${c.plan?'✔ Plan':'+ Plan'}</button></div></div>`}).join('');
+ const b=C.filter(c=>c.st=='b').length;$('#tDue').textContent=C.filter(c=>age(c)>330).length;$('#tSent').textContent=C.filter(c=>c.st).length;$('#tBook').textContent=b;$('#tMoney').textContent=fmt(b*+$('#tp').value);$('#tPlan').textContent=C.filter(c=>c.plan).length;}
+$('#sea').onchange=draw;$('#msg').oninput=draw;$('#tp').oninput=draw;
+$('#add').onclick=()=>{if(!$('#nN').value)return;C.push({n:$('#nN').value,p:$('#nP').value,s:$('#nS').value||'system',d:$('#nD').value||D(365),st:'',plan:false});save();draw()};
+$('#sea').value=new Date().getMonth()>=7||new Date().getMonth()<1?'fall':'spring';draw();
+
+</script></body></html>
