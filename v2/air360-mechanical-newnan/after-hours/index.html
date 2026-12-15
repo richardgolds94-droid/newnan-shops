@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Air360 Mechanical · After-Hours Help & Booking Page</title>
+<meta name="description" content="After-Hours Help & Booking Page for Air360 Mechanical. Built by RG Web Designs.">
+<style>
+:root{--bg:#0f1720;--card:#17212d;--line:#263445;--ink:#eef3f8;--mut:#9fb0c3;--acc:#f5b301;--ok:#22c55e;--warn:#f97316;--bad:#ef4444}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--acc)}.wrap{max-width:980px;margin:0 auto;padding:18px}
+header.top{background:linear-gradient(135deg,#1b2735,#0f1720);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:10px;background:var(--acc);color:#111;display:grid;place-items:center;font-weight:800;font-size:18px}
+h1{font-size:26px;margin:14px 0 6px}h2{font-size:20px;margin:0 0 10px}h3{margin:0 0 6px;font-size:16px}
+.sub{color:var(--mut);margin:0}.pill{display:inline-block;font-size:12px;padding:3px 8px;border-radius:99px;background:#26364a;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.grid{display:grid;gap:12px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:720px){.g3,.g2{grid-template-columns:1fr}h1{font-size:22px}}
+.stat{background:#111b26;border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{display:block;font-size:24px}.stat span{color:var(--mut);font-size:13px}
+.big{font-size:34px;font-weight:800;color:var(--acc)}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 4px}
+input,select,textarea{width:100%;padding:10px;border-radius:9px;border:1px solid var(--line);background:#0c131b;color:var(--ink);font:inherit}
+textarea{min-height:88px}
+button,.btn{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;font:600 15px/1 inherit;font-family:inherit;background:#26364a;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.p,button.p{background:var(--acc);color:#111}.btn.g{background:var(--ok);color:#06210f}.btn.sm,button.sm{padding:7px 10px;font-size:13px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.tabs button{background:transparent;border:1px solid var(--line)}.tabs button.on{background:var(--acc);color:#111;border-color:var(--acc)}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}.who b{font-size:16px}.who div{color:var(--mut);font-size:13px}
+.tag{font-size:12px;padding:3px 8px;border-radius:99px;font-weight:700}.t-due{background:#3b2a0a;color:#fbbf24}.t-over{background:#3b1010;color:#fca5a5}.t-lost{background:#2a1838;color:#d8b4fe}.t-sent{background:#0f2a3b;color:#7dd3fc}.t-back{background:#0d2e1a;color:#86efac}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.steps li{margin:6px 0}.note{font-size:13px;color:var(--mut)}
+.hide{display:none}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px}
+.hero-num{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:left}
+</style><style>
+.rgx-nav{position:sticky;top:0;z-index:50;background:rgba(12,19,27,.96);border-bottom:1px solid #263445;backdrop-filter:blur(6px)}
+.rgx-nav .rgx-in{max-width:980px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rgx-nav .rgx-b{display:flex;align-items:center;gap:9px;color:#eef3f8;text-decoration:none;font-weight:700;min-width:0;max-width:100%}
+.rgx-nav .rgx-b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rgx-nav .rgx-l{width:32px;height:32px;flex:0 0 32px;border-radius:8px;background:#f5b301;color:#111;display:grid;place-items:center;font-weight:800;font-size:14px}
+.rgx-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;flex-wrap:wrap}
+.rgx-nav ul a{display:block;padding:7px 11px;border-radius:99px;color:#9fb0c3;text-decoration:none;font-size:14px;font-weight:600}
+.rgx-nav ul a:hover{color:#eef3f8}
+.rgx-nav ul a[aria-current=page]{background:#f5b301;color:#111}
+.rgx-bar{display:none}
+@media(max-width:720px){
+ .rgx-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(12,19,27,.97);border-top:1px solid #263445}
+ .rgx-bar a{flex:1;text-align:center;padding:13px 0;border-radius:10px;font-weight:700;text-decoration:none;font-size:16px}
+ .rgx-bar .c{background:#f5b301;color:#111}.rgx-bar .t{background:#26364a;color:#eef3f8}
+ body{padding-bottom:78px}
+ .rgx-nav .rgx-in{padding:8px 12px}.rgx-nav ul a{padding:6px 9px;font-size:13px}
+}
+</style>
+</head><body>
+<nav class="rgx-nav" aria-label="Site"><div class="rgx-in"><a class="rgx-b" href="/"><b class="rgx-l">AM</b><span>Air360 Mechanical</span></a><ul><li><a href="/">Home</a></li><li><a href="/services/">Services</a></li><li><a href="/after-hours/" aria-current="page">After-Hours Help</a></li></ul></div></nav>
+<header class="top"><div class="wrap">
+<div class="brand"><div class="logo">AM</div><div><b>Air360 Mechanical</b><div class="sub">Newnan, GA · (770) 284-0018</div></div></div>
+<h1>After-Hours Help & Booking Page</h1><p class="sub">When a homeowner's heat or AC quits at 9 PM, they search and call whoever answers. This page walks them through the quick safe checks, then sends Air360 Mechanical a ready-to-go service request by text so you get the job instead of the next guy.</p>
+</div></header>
+<main class="wrap">
+<div class="card"><h2>What's going on?</h2><div class="tabs" id="sym"></div><div id="tips" class="card" style="background:#111b26"></div></div>
+<div class="card"><h2>Still not working? Request a visit</h2>
+<div class="grid g2"><div><label>Name</label><input id="nm"></div><div><label>Cell</label><input id="ph"></div></div>
+<label>Address</label><input id="ad" placeholder="Street, Newnan">
+<label>When works?</label><select id="wh"><option>As soon as possible</option><option>Tomorrow morning</option><option>Tomorrow afternoon</option><option>This week</option></select>
+<p><a class="btn p" id="send" href="#">📲 Send request to Air360 Mechanical</a></p>
+<p class="note">On a real setup this goes straight to your on-call phone with everything filled in.</p></div>
+</main>
+<footer>Demo built for Air360 Mechanical by Ricky at RG Web Designs · text 678-673-7120 · sample data only, nothing here is sent anywhere</footer>
+<script>
+const SHOP="Air360 Mechanical", PHONE="7702840018";
+const $=s=>document.querySelector(s);
+const sms=(n,t)=>'sms:'+n+(/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(t);
+const fmt=n=>'$'+Math.round(n).toLocaleString();
+
+const S={"No heat":["Check the thermostat is set to HEAT and a few degrees above room temp.","Make sure the furnace switch (looks like a light switch near the unit) is ON.","Check the breaker panel for a tripped HVAC breaker.","A very dirty filter can shut the system down. Swap it if you have one."],
+"AC blowing warm":["Set the thermostat to COOL and AUTO, a few degrees below room temp.","Look at the outside unit. Is the fan spinning?","Check for a tripped breaker.","Ice on the lines? Turn the AC off and the fan ON for a couple hours."],
+"Making a weird noise":["Banging, squealing or grinding usually means a part is failing.","Turn the system off to avoid more damage.","Note when it happens (start up, running, shut off). It helps the tech."],
+"Water leaking":["Turn the system off.","Check the drain pan and drain line near the indoor unit for a clog.","Move anything valuable away from the leak."],
+"Thermostat blank":["Replace the thermostat batteries if it has them.","Check the breaker and the furnace switch.","A blown fuse on the furnace board can do this. That one needs a tech."]};
+let cur=Object.keys(S)[0];
+function draw(){$('#sym').innerHTML=Object.keys(S).map(k=>`<button class="${k==cur?'on':''}" onclick="cur='${k}';draw()">${k}</button>`).join('');
+ $('#tips').innerHTML='<h3>Try these first (safe, 2 minutes)</h3><ol class="steps">'+S[cur].map(x=>`<li>${x}</li>`).join('')+'</ol><p class="note">Smell gas? Leave the house and call the gas company or 911.</p>';upd();}
+function upd(){$('#send').href=sms(PHONE,`Service request from your website\nProblem: ${cur}\nName: ${$('#nm').value||'-'}\nCell: ${$('#ph').value||'-'}\nAddress: ${$('#ad').value||'-'}\nWhen: ${$('#wh').value}`)}
+['#nm','#ph','#ad','#wh'].forEach(s=>$(s).oninput=upd);draw();
+
+</script><div class="rgx-bar" role="navigation" aria-label="Call or text"><a class="c" href="tel:+17702840018">📞 Call</a><a class="t" href="sms:+17702840018">💬 Text</a></div>
+</body></html>

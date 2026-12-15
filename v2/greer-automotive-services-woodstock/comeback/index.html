@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Greer Automotive Services · Customer Comeback System</title>
+<meta name="description" content="A simple system that brings Greer Automotive Services's past customers back in for their next service. Built by RG Web Designs.">
+<style>
+:root{--bg:#0f1720;--card:#17212d;--line:#263445;--ink:#eef3f8;--mut:#9fb0c3;--acc:#f5b301;--ok:#22c55e;--warn:#f97316;--bad:#ef4444}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--acc)}.wrap{max-width:980px;margin:0 auto;padding:18px}
+header.top{background:linear-gradient(135deg,#1b2735,#0f1720);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:10px;background:var(--acc);color:#111;display:grid;place-items:center;font-weight:800;font-size:18px}
+h1{font-size:26px;margin:14px 0 6px}h2{font-size:20px;margin:0 0 10px}h3{margin:0 0 6px;font-size:16px}
+.sub{color:var(--mut);margin:0}.pill{display:inline-block;font-size:12px;padding:3px 8px;border-radius:99px;background:#26364a;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.grid{display:grid;gap:12px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:720px){.g3,.g2{grid-template-columns:1fr}h1{font-size:22px}}
+.stat{background:#111b26;border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{display:block;font-size:24px}.stat span{color:var(--mut);font-size:13px}
+.big{font-size:34px;font-weight:800;color:var(--acc)}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 4px}
+input,select,textarea{width:100%;padding:10px;border-radius:9px;border:1px solid var(--line);background:#0c131b;color:var(--ink);font:inherit}
+textarea{min-height:88px}
+button,.btn{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;font:600 15px/1 inherit;font-family:inherit;background:#26364a;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.p,button.p{background:var(--acc);color:#111}.btn.g{background:var(--ok);color:#06210f}.btn.sm,button.sm{padding:7px 10px;font-size:13px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.tabs button{background:transparent;border:1px solid var(--line)}.tabs button.on{background:var(--acc);color:#111;border-color:var(--acc)}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}.who b{font-size:16px}.who div{color:var(--mut);font-size:13px}
+.tag{font-size:12px;padding:3px 8px;border-radius:99px;font-weight:700}.t-due{background:#3b2a0a;color:#fbbf24}.t-over{background:#3b1010;color:#fca5a5}.t-lost{background:#2a1838;color:#d8b4fe}.t-sent{background:#0f2a3b;color:#7dd3fc}.t-back{background:#0d2e1a;color:#86efac}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.steps li{margin:6px 0}.note{font-size:13px;color:var(--mut)}
+.hide{display:none}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px}
+.hero-num{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:left}
+</style>
+<style>
+.rgx-nav{position:sticky;top:0;z-index:50;background:rgba(12,19,27,.96);border-bottom:1px solid #263445;backdrop-filter:blur(6px)}
+.rgx-nav .rgx-in{max-width:980px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rgx-nav .rgx-b{display:flex;align-items:center;gap:9px;color:#eef3f8;text-decoration:none;font-weight:700;min-width:0;max-width:100%}
+.rgx-nav .rgx-b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rgx-nav .rgx-l{width:32px;height:32px;flex:0 0 32px;border-radius:8px;background:#f5b301;color:#111;display:grid;place-items:center;font-weight:800;font-size:14px}
+.rgx-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;flex-wrap:wrap}
+.rgx-nav ul a{display:block;padding:7px 11px;border-radius:99px;color:#9fb0c3;text-decoration:none;font-size:14px;font-weight:600}
+.rgx-nav ul a:hover{color:#eef3f8}
+.rgx-nav ul a[aria-current=page]{background:#f5b301;color:#111}
+.rgx-bar{display:none}
+@media(max-width:720px){
+ .rgx-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(12,19,27,.97);border-top:1px solid #263445}
+ .rgx-bar a{flex:1;text-align:center;padding:13px 0;border-radius:10px;font-weight:700;text-decoration:none;font-size:16px}
+ .rgx-bar .c{background:#f5b301;color:#111}.rgx-bar .t{background:#26364a;color:#eef3f8}
+ body{padding-bottom:78px}
+ .rgx-nav .rgx-in{padding:8px 12px}.rgx-nav ul a{padding:6px 9px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<nav class="rgx-nav" aria-label="Site"><div class="rgx-in"><a class="rgx-b" href="/"><b class="rgx-l">GA</b><span>Greer Automotive Services</span></a><ul><li><a href="/">Home</a></li><li><a href="/services/">Services</a></li><li><a href="/comeback/" aria-current="page">Comeback System</a></li></ul></div></nav>
+<header class="top"><div class="wrap">
+  <div class="brand"><div class="logo">GA</div><div><b>Greer Automotive Services</b><div class="sub">10262 Main St, Woodstock, GA 30188 · (678) 540-7131</div></div></div>
+  <h1>Customer Comeback System</h1>
+  <p class="sub">Most shops have hundreds of past customers who'd book again if someone just reminded them. This finds who's due for an oil change, service, or a visit, and texts them for you in one tap.</p>
+  <div class="tabs">
+    <button data-tab="money" class="on">💰 What it's worth</button>
+    <button data-tab="due">📋 Who to text today</button>
+    <button data-tab="add">➕ Add customers</button>
+    <button data-tab="msgs">✉️ Messages</button>
+    <button data-tab="how">❓ How it works</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+
+<section id="money">
+  <div class="card">
+    <h2>What your old customers are worth</h2>
+    <p class="note">Plug in your own numbers. These start as examples, not your real data.</p>
+    <div class="grid g3">
+      <div><label>Past customers you haven't seen in 6+ months</label><input id="c_n" type="number" value="400"></div>
+      <div><label>Average ticket per visit ($)</label><input id="c_t" type="number" value="325"></div>
+      <div><label>% who come back after a reminder text</label><input id="c_r" type="number" value="10"></div>
+    </div>
+    <div class="card" style="background:#111b26">
+      <div class="hero-num"><span class="big" id="c_out">$0</span><span class="sub">extra work from one round of texts</span></div>
+      <p class="note" id="c_line"></p>
+    </div>
+    <p class="note">Texts get read way more than emails or postcards, and a reminder from the shop that already worked on their car beats any ad. You only send to people who already know you.</p>
+  </div>
+  <div class="card">
+    <h2>Right now in this demo</h2>
+    <div class="grid g3">
+      <div class="stat"><b id="s_due">0</b><span>customers due for a reminder</span></div>
+      <div class="stat"><b id="s_sent">0</b><span>reminders sent</span></div>
+      <div class="stat"><b id="s_back">$0</b><span>booked back from reminders</span></div>
+    </div>
+    <p class="note" style="margin-top:10px">The names in the demo are made up. Tap "Who to text today" and try it.</p>
+  </div>
+</section>
+
+<section id="due" class="hide">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+      <h2 style="margin:0">Who to text today</h2>
+      <select id="f" style="width:auto"><option value="need">Needs a reminder</option><option value="sent">Reminder sent</option><option value="back">Came back</option><option value="all">Everyone</option></select>
+    </div>
+    <p class="note">Sorted by who's most overdue. "Text" opens your phone's messages with the reminder already written. Tap "Came back" when they book so you can see what it made you.</p>
+    <div id="list"></div>
+  </div>
+</section>
+
+<section id="add" class="hide">
+  <div class="card">
+    <h2>Add a customer</h2>
+    <div class="grid g2">
+      <div><label>First name</label><input id="a_name" placeholder="Mike"></div>
+      <div><label>Cell phone</label><input id="a_phone" type="tel" placeholder="770-555-0123"></div>
+      <div><label>Vehicle</label><input id="a_car" placeholder="2017 F-150"></div>
+      <div><label>Last service</label><select id="a_svc"><option>Oil change</option><option>Brakes</option><option>Tires</option><option>Inspection</option><option>Repair</option><option>Other</option></select></div>
+      <div><label>Last visit date</label><input id="a_date" type="date"></div>
+      <div><label>Email (optional)</label><input id="a_email" type="email"></div>
+    </div>
+    <p style="margin-top:12px"><button class="p" id="a_go">Add customer</button></p>
+  </div>
+  <div class="card">
+    <h2>Paste your whole list</h2>
+    <p class="note">Export customers from your shop software or a spreadsheet and paste them here, one per line: <b>name, phone, vehicle, last service, last visit date</b>.</p>
+    <textarea id="bulk" placeholder="Mike Jones, 770-555-0101, 2016 Camry, Oil change, 2026-04-02&#10;Sara Lee, 678-555-0144, 2019 Tahoe, Brakes, 2025-11-20"></textarea>
+    <p><button class="p" id="b_go">Import list</button> <button id="wipe">Clear demo names</button> <button id="reset">Reload demo</button></p>
+    <p class="note">Your list stays on this device only. Nothing gets uploaded or sent anywhere unless you tap Text or Email yourself.</p>
+  </div>
+</section>
+
+<section id="msgs" class="hide">
+  <div class="card">
+    <h2>Reminder messages</h2>
+    <p class="note">Edit these however you talk to customers. {name}, {car}, {service} and {months} fill in automatically.</p>
+    <label>Oil change due (3+ months)</label><textarea id="m_oil"></textarea>
+    <label>Regular service due (6+ months)</label><textarea id="m_svc"></textarea>
+    <label>Haven't seen them in a year</label><textarea id="m_lost"></textarea>
+    <div class="grid g2">
+      <div><label>Oil change reminder after (months)</label><input id="r_oil" type="number" value="4"></div>
+      <div><label>Other service reminder after (months)</label><input id="r_svc" type="number" value="6"></div>
+    </div>
+    <p style="margin-top:12px"><button class="p" id="m_save">Save messages</button> <span class="note" id="m_ok"></span></p>
+  </div>
+</section>
+
+<section id="how" class="hide">
+  <div class="card">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><b>Add your customers</b> once (paste the list from your shop software, or add them as they come in).</li>
+      <li><b>Every morning</b>, open "Who to text today". It shows who's due, most overdue first.</li>
+      <li><b>Tap Text</b>. Your phone opens with a friendly reminder already written from Greer Automotive Services. Hit send.</li>
+      <li><b>Tap Came back</b> when they book and type what the ticket was. The dashboard adds up what reminders made you.</li>
+    </ol>
+    <p class="note">Five minutes a morning. No monthly software, no contracts, no new login for your staff. Save this page to your phone's home screen and it works like an app.</p>
+  </div>
+  <div class="card">
+    <h3>Want it fully automatic?</h3>
+    <p class="sub">I can set it up so the reminders go out on their own from a shop number and replies come to you, plus hook it into the software you already use.</p>
+    <p style="margin-top:12px"><a class="btn p" href="sms:+16786737120?&body=Hi%20Ricky%2C%20this%20is%20Greer%20Automotive%20Services.%20I%20saw%20the%20comeback%20system%20you%20built%20us.">Text Ricky</a> <a class="btn" href="tel:+16786737120">Call 678-673-7120</a> <a class="btn" href="mailto:richardgolds94@gmail.com?subject=Greer%20Automotive%20Services%20comeback%20system">Email</a></p>
+  </div>
+</section>
+
+</main>
+<footer>Built for Greer Automotive Services by Ricky Goldstein · RG Web Designs, Newnan GA · <a href="https://www.rgwebdesigns.com">rgwebdesigns.com</a> · 678-673-7120</footer>
+
+<script>
+const SHOP="Greer Automotive Services", SHOPPHONE="(678) 540-7131", KEY="comeback_"+"greer-automotive-services-woodstock";
+const DEF={
+ oil:"Hi {name}, it's "+SHOP+". Your {car} is about due for an oil change ({months} months since your last one). Want us to get you in this week? Just reply with a day that works.",
+ svc:"Hi {name}, "+SHOP+" here. It's been {months} months since we did your {service} on the {car}. Want a quick free check while you're in for anything else? Reply and we'll find a time.",
+ lost:"Hi {name}, it's "+SHOP+". We haven't seen your {car} in a while and wanted to check in. If it's due for anything, reply here and we'll take care of you. Thanks for trusting us!",
+ rOil:4,rSvc:6
+};
+const FN=["Mike","Sarah","James","Brittany","Tommy","Ashley","Dwayne","Kayla","Chris","Linda","Marcus","Jenna","Ray","Tasha","Bobby","Amber"];
+const CARS=["2016 Camry","2019 F-150","2014 Accord","2020 Tahoe","2017 Altima","2018 Silverado","2015 CR-V","2021 RAV4","2013 Civic","2019 Explorer","2016 Malibu","2018 Equinox","2012 Tundra","2020 Rogue","2017 Ram 1500","2015 Odyssey"];
+const SV=["Oil change","Brakes","Oil change","Tires","Repair","Oil change","Inspection","Oil change","Brakes","Oil change","Repair","Oil change","Tires","Oil change","Repair","Oil change"];
+const AGO=[5,7,13,4,9,6,15,3,8,11,2,5,18,6,10,1];
+function demo(){const t=new Date();return FN.map((n,i)=>{const d=new Date(t);d.setMonth(d.getMonth()-AGO[i]);return{id:i+1,name:n,phone:"555-01"+String(10+i),car:CARS[i],svc:SV[i],last:d.toISOString().slice(0,10),email:"",st:i==2||i==6?"sent":(i==9?"back":"new"),amt:i==9?310:0,demo:true}})}
+let S=JSON.parse(localStorage.getItem(KEY)||"null");
+if(!S){S={c:demo(),m:{...DEF}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+const $=id=>document.getElementById(id), money=n=>"$"+Math.round(n).toLocaleString();
+function months(d){const a=new Date(d),b=new Date();return Math.max(0,(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth()-(b.getDate()<a.getDate()?1:0))}
+function kind(c){const m=months(c.last);if(m>=12)return"lost";if(c.svc=="Oil change"&&m>=S.m.rOil)return"oil";if(c.svc!="Oil change"&&m>=S.m.rSvc)return"svc";return null}
+function msg(c){const k=kind(c)||"svc";return S.m[k].replace(/{name}/g,c.name).replace(/{car}/g,c.car||"vehicle").replace(/{service}/g,(c.svc||"service").toLowerCase()).replace(/{months}/g,months(c.last))}
+function tagFor(c){if(c.st=="back")return'<span class="tag t-back">Came back · '+money(c.amt)+'</span>';if(c.st=="sent")return'<span class="tag t-sent">Reminder sent</span>';const k=kind(c);if(k=="lost")return'<span class="tag t-lost">Not seen in a year</span>';if(k)return'<span class="tag '+(months(c.last)>=8?'t-over':'t-due')+'">'+(k=="oil"?"Oil change due":"Service due")+'</span>';return'<span class="tag" style="background:#1f2b38;color:#9fb0c3">Not due yet</span>'}
+function render(){
+ const f=$("f").value;
+ let L=S.c.filter(c=>f=="all"||(f=="need"&&c.st=="new"&&kind(c))||(f==c.st));
+ L.sort((a,b)=>months(b.last)-months(a.last));
+ $("list").innerHTML=L.length?L.map(c=>{const body=encodeURIComponent(msg(c));const ph=(c.phone||"").replace(/[^0-9+]/g,"");
+  return '<div class="row"><div class="who"><b>'+esc(c.name)+'</b> '+tagFor(c)+'<div>'+esc(c.car)+' · last '+esc((c.svc||"").toLowerCase())+' '+months(c.last)+' mo ago · '+esc(c.phone)+'</div></div><div class="acts">'+
+  (c.st!="back"?'<a class="btn p sm" href="sms:'+ph+'?&body='+body+'" onclick="mark('+c.id+')">Text</a>':'')+
+  (c.email&&c.st!="back"?'<a class="btn sm" href="mailto:'+esc(c.email)+'?subject='+encodeURIComponent(SHOP)+'&body='+body+'" onclick="mark('+c.id+')">Email</a>':'')+
+  (c.st!="back"?'<button class="g sm btn" onclick="back('+c.id+')">Came back</button>':'')+
+  '<button class="sm" onclick="del('+c.id+')">✕</button></div></div>'}).join(""):'<p class="note">Nobody here right now. '+(f=="need"?"Everyone's been reminded. Nice work.":"")+'</p>';
+ $("s_due").textContent=S.c.filter(c=>c.st=="new"&&kind(c)).length;
+ $("s_sent").textContent=S.c.filter(c=>c.st!="new").length;
+ $("s_back").textContent=money(S.c.reduce((s,c)=>s+(c.st=="back"?+c.amt:0),0));
+ calc();
+}
+function esc(s){return String(s||"").replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]))}
+function mark(id){const c=S.c.find(x=>x.id==id);if(c&&c.st=="new"){c.st="sent";c.sent=new Date().toISOString().slice(0,10);save();setTimeout(render,400)}}
+function back(id){const c=S.c.find(x=>x.id==id);const a=prompt("What was the ticket for "+c.name+"? ($)","250");if(a===null)return;c.st="back";c.amt=parseFloat(a)||0;c.last=new Date().toISOString().slice(0,10);save();render()}
+function del(id){if(confirm("Remove this customer?")){S.c=S.c.filter(x=>x.id!=id);save();render()}}
+function nid(){return S.c.reduce((m,c)=>Math.max(m,c.id),0)+1}
+function calc(){const n=+$("c_n").value||0,t=+$("c_t").value||0,r=(+$("c_r").value||0)/100;const back=Math.round(n*r);$("c_out").textContent=money(back*t);$("c_line").textContent=n.toLocaleString()+" past customers × "+Math.round(r*100)+"% coming back = "+back+" cars × "+money(t)+" average ticket. Do it every few months and it keeps adding up."}
+["c_n","c_t","c_r"].forEach(i=>$(i).addEventListener("input",calc));
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x==b));["money","due","add","msgs","how"].forEach(s=>$(s).classList.toggle("hide",s!=b.dataset.tab));window.scrollTo(0,0)});
+$("f").onchange=render;
+$("a_date").value=new Date().toISOString().slice(0,10);
+$("a_go").onclick=()=>{const n=$("a_name").value.trim();if(!n)return alert("Add a name");S.c.push({id:nid(),name:n,phone:$("a_phone").value,car:$("a_car").value,svc:$("a_svc").value,last:$("a_date").value,email:$("a_email").value,st:"new",amt:0});save();render();["a_name","a_phone","a_car","a_email"].forEach(i=>$(i).value="");alert("Added "+n)};
+$("b_go").onclick=()=>{let k=0;$("bulk").value.split(/\n/).forEach(l=>{const p=l.split(/,|\t/).map(x=>x.trim());if(p[0]){const d=new Date(p[4]);S.c.push({id:nid(),name:p[0],phone:p[1]||"",car:p[2]||"",svc:p[3]||"Oil change",last:isNaN(d)?new Date().toISOString().slice(0,10):d.toISOString().slice(0,10),email:"",st:"new",amt:0});k++}});save();render();$("bulk").value="";alert("Imported "+k+" customers")};
+$("wipe").onclick=()=>{if(confirm("Remove the made-up demo customers?")){S.c=S.c.filter(c=>!c.demo);save();render()}};
+$("reset").onclick=()=>{if(confirm("Reload the demo? This replaces your list on this device.")){S={c:demo(),m:{...DEF}};save();loadM();render()}};
+function loadM(){$("m_oil").value=S.m.oil;$("m_svc").value=S.m.svc;$("m_lost").value=S.m.lost;$("r_oil").value=S.m.rOil;$("r_svc").value=S.m.rSvc}
+$("m_save").onclick=()=>{S.m={oil:$("m_oil").value,svc:$("m_svc").value,lost:$("m_lost").value,rOil:+$("r_oil").value||4,rSvc:+$("r_svc").value||6};save();render();$("m_ok").textContent="Saved ✓"};
+loadM();render();
+</script>
+<div class="rgx-bar" role="navigation" aria-label="Call or text"><a class="c" href="tel:+16785407131">📞 Call</a><a class="t" href="sms:+16785407131">💬 Text</a></div>
+</body>
+</html>
